@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  users_service:
+    build: ./users_service
+    container_name: users_service
+    networks:
+      - microservices_network
+
+  orders_service:
+    build: ./orders_service
+    container_name: orders_service
+    networks:
+      - microservices_network
+    depends_on:
+      - users_service
+
+  gateway_service:
+    build: ./gateway_service
+    container_name: gateway_service
+    ports:
+      - "8080:8080"
+    networks:
+      - microservices_network
+    depends_on:
+      - users_service
+      - orders_service
+
+networks:
+  microservices_network:
+    driver: bridge
